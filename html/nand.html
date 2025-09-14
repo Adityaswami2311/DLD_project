@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive NAND Gate</title>
+  <link rel="stylesheet" href="../css/nand.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="back-button-container">
+    <a href="gpage.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i>
+      <span>Back to Logic Gates</span>
+    </a>
+  </div>
+  <h1>Interactive NAND Gate Simulator</h1>
+
+  <!-- Input Box -->
+  <div class="gate-box">
+    <div class="gate-label">NAND Gate</div>
+    <h4>Output is inverted AND: Only 1 & 1 → 0, otherwise 1</h4>
+
+    <!-- Inputs -->
+    <input type="checkbox" id="nandA" class="input-check">
+    <label for="nandA" class="switch">
+      <span class="slider"></span>
+      <span class="input-label">A</span>
+    </label>
+
+    <input type="checkbox" id="nandB" class="input-check">
+    <label for="nandB" class="switch">
+      <span class="slider"></span>
+      <span class="input-label">B</span>
+    </label>
+
+    <!-- Output LED -->
+    <div class="output"></div>
+
+    <div class="truth">Output : Red = 0 | Green = 1</div>
+  </div>
+
+  <!-- Truth Table Box -->
+  <div class="table-container">
+    <h2>Truth Table</h2>
+    <table class="truth-table">
+      <tr>
+        <th>A</th><th>B</th><th>Output</th>
+      </tr>
+      <tr><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>0</td></tr>
+    </table>
+  </div>
+
+  <script>
+    const inputA = document.getElementById('nandA');
+    const inputB = document.getElementById('nandB');
+    const bulb = document.querySelector('.output');
+    const rows = document.querySelectorAll('.truth-table tr');
+
+    function updateGate() {
+      const a = inputA.checked ? 1 : 0;
+      const b = inputB.checked ? 1 : 0;
+      const output = !(a & b) ? 1 : 0;  // NAND logic
+
+      // update bulb
+      if (output === 1) {
+        bulb.style.background = 'limegreen';
+        bulb.style.boxShadow = '0 0 20px #0f0, 0 0 30px #0f0 inset';
+      } else {
+        bulb.style.background = 'red';
+        bulb.style.boxShadow = '0 0 12px rgba(255,0,0,0.8) inset, 0 0 8px rgba(255,0,0,0.6)';
+      }
+
+      // reset highlights
+      rows.forEach((row, i) => {
+        if (i > 0) row.classList.remove('highlight');
+      });
+
+      // highlight correct row
+      if (a === 0 && b === 0) rows[1].classList.add('highlight');
+      if (a === 0 && b === 1) rows[2].classList.add('highlight');
+      if (a === 1 && b === 0) rows[3].classList.add('highlight');
+      if (a === 1 && b === 1) rows[4].classList.add('highlight');
+    }
+
+    inputA.addEventListener('change', updateGate);
+    inputB.addEventListener('change', updateGate);
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Gates - Digital Electronics</title>
+  <link rel="stylesheet" href="../css/gpage.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="background-animation"></div>
+  <div class="container">
+    <div class="header">
+      <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Dashboard</span>
+      </a>
+      <h1>Logic Gates</h1>
+      <p class="subtitle">Interactive simulations of digital logic gates</p>
+    </div>
+    
+    <div class="gates-container">
+      <a href="and.html" class="gate-card" data-gate="and">
+        <div class="gate-icon">
+          <i class="fas fa-plus"></i>
+        </div>
+        <h3>AND Gate</h3>
+        <p>Output is 1 only when all inputs are 1</p>
+        <div class="gate-symbol">∧</div>
+      </a>
+      
+      <a href="or.html" class="gate-card" data-gate="or">
+        <div class="gate-icon">
+          <i class="fas fa-plus"></i>
+        </div>
+        <h3>OR Gate</h3>
+        <p>Output is 1 when any input is 1</p>
+        <div class="gate-symbol">∨</div>
+      </a>
+      
+      <a href="not.html" class="gate-card" data-gate="not">
+        <div class="gate-icon">
+          <i class="fas fa-exclamation"></i>
+        </div>
+        <h3>NOT Gate</h3>
+        <p>Output is the inverse of the input</p>
+        <div class="gate-symbol">¬</div>
+      </a>
+      
+      <a href="nand.html" class="gate-card" data-gate="nand">
+        <div class="gate-icon">
+          <i class="fas fa-times"></i>
+        </div>
+        <h3>NAND Gate</h3>
+        <p>NOT AND - Output is 0 only when all inputs are 1</p>
+        <div class="gate-symbol">⊼</div>
+      </a>
+      
+      <a href="nor.html" class="gate-card" data-gate="nor">
+        <div class="gate-icon">
+          <i class="fas fa-times"></i>
+        </div>
+        <h3>NOR Gate</h3>
+        <p>NOT OR - Output is 1 only when all inputs are 0</p>
+        <div class="gate-symbol">⊽</div>
+      </a>
+      
+      <a href="exor.html" class="gate-card" data-gate="exor">
+        <div class="gate-icon">
+          <i class="fas fa-equals"></i>
+        </div>
+        <h3>XOR Gate</h3>
+        <p>Exclusive OR - Output is 1 when inputs differ</p>
+        <div class="gate-symbol">⊕</div>
+      </a>
+      
+      <a href="exnor.html" class="gate-card" data-gate="exnor">
+        <div class="gate-icon">
+          <i class="fas fa-equals"></i>
+        </div>
+        <h3>XNOR Gate</h3>
+        <p>Exclusive NOR - Output is 1 when inputs are same</p>
+        <div class="gate-symbol">⊙</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

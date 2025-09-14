@@ -1,0 +1,205 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  text-align: center;
+  /* Animated gradient background */
+  background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  margin: 0;
+  padding: 30px;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Back Button Styling */
+.back-button-container {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12px 20px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-5px);
+}
+
+.back-btn i {
+  font-size: 1rem;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Input Box */
+.gate-box {
+  display: inline-block;
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  width: 300px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  margin: 20px;
+  transition: transform 0.3s;
+}
+
+.gate-box:hover {
+  transform: translateY(-5px);
+}
+
+.gate-label {
+  font-weight: bold;
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #34495e;
+}
+
+h4 {
+  margin: 10px 0 20px;
+  color: #555;
+  font-weight: normal;
+}
+
+/* Hide actual checkboxes */
+.input-check {
+  display: none;
+}
+
+/* Toggle switch style */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 55px;
+  height: 28px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.slider {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 34px;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Move slider when checked */
+#xnorA:checked + label[for="xnorA"] .slider:before,
+#xnorB:checked + label[for="xnorB"] .slider:before {
+  transform: translateX(26px);
+}
+
+#xnorA:checked + label[for="xnorA"] .slider,
+#xnorB:checked + label[for="xnorB"] .slider {
+  background-color: #3498db;
+}
+
+.input-label {
+  display: block;
+  margin-top: 5px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+/* Output LED */
+.output {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  margin: 20px auto;
+  background: red;
+  box-shadow: 0 0 12px rgba(255,0,0,0.8) inset, 0 0 8px rgba(255,0,0,0.6);
+  transition: 0.3s;
+}
+
+/* Truth Label */
+.truth {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* Truth Table Box */
+.table-container {
+  margin: 30px auto;
+  width: 320px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 15px;
+  color: #333;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.table-container h2 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 16px;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+  font-size: 16px;
+}
+
+th {
+  background: #3498db;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+tr:nth-child(odd) {
+  background: #f2f7fa;
+}
+
+/* Highlighted row */
+.highlight {
+  background: #c8f7c5 !important;
+  font-weight: bold;
+  color: #1e4620;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 0 12px rgba(0, 255, 128, 0.4);
+}
